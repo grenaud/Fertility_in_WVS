@@ -76,6 +76,7 @@ TOP_N         = 25     # how many top predictors to visualise
 def load_question_definitions(src_file):
     """Extract dict_questions and cols_to_remove verbatim from WVS.py."""
     src_lines = open(src_file).read().split("\n")
+    src_lines = [l.replace("Semetic", "Semitic") for l in src_lines]  # fix typo
     src = "\n".join(src_lines)
 
     # cols_to_remove is a single (long) statement terminated by ';'
@@ -410,7 +411,7 @@ CAT_FR = {"Religion": "Religion", "Morality": "Morale", "Gender": "Genre",
 
 FAM_FR = {"Anglosphere": "Anglosphère", "EastAsia": "Asie de l'Est",
           "Germanic": "Germanique", "Indo-Iranian": "Indo-iranien",
-          "Other": "Autre", "Latin": "Latin", "Semetic": "Sémitique",
+          "Other": "Autre", "Latin": "Latin", "Semitic": "Sémitique",
           "Slavic": "Slave", "SubSaharanAfrica": "Afrique subsaharienne",
           "Turkic": "Turcique", "Isolate": "Isolat"}
 
@@ -462,7 +463,7 @@ ECON_BLUE = "#2166ac"
 INK       = "#121212"
 GREY      = "#5b5b5b"
 
-# colour each bar by the question's thematic category
+# color each bar by the question's thematic category
 CAT_COLORS = {
     "Religion":   "#2E5A87",   # deep blue
     "Morality":   "#E3120B",   # red
@@ -637,7 +638,7 @@ for lang in LANGS:
         for s in ax_h.spines.values():
             s.set_visible(False)
 
-        # row labels on the question dendrogram, coloured by theme
+        # row labels on the question dendrogram, colored by theme
         ax_dq.set_yticks([10 * i + 5 for i in range(nrow)])
         ax_dq.set_yticklabels([qtext(q, lang) for q in hm2.index], fontsize=8.5)
         ax_dq.tick_params(axis="y", length=0)
@@ -648,7 +649,7 @@ for lang in LANGS:
         cb.set_label(T["cbar"], fontsize=9)
         cb.ax.tick_params(labelsize=8)
 
-        # theme legend (colours of the row labels) in the top-left corner
+        # theme legend (colors of the row labels) in the top-left corner
         cats_row = [c for c in CAT_COLORS if c in {dict_questions[q]["category"]
                                                    for q in hm2.index}]
         ax_leg.legend(handles=[Patch(facecolor=CAT_COLORS[c], label=cat_name(c, lang))
@@ -678,7 +679,7 @@ STR_6C = {
             "by country",
         xlab=f"Mean |Spearman| of the top {TOP_N} predictors with number of children",
         src="Source: World Values Survey, wave 7  ·  respondents aged over 45  ·  "
-            "colour = cultural/language family",
+            "color = cultural/language family",
         legend="Cultural / language family"),
     "fr": dict(
         title="Où les valeurs façonnent la taille des familles",
